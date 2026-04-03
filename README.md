@@ -1,11 +1,25 @@
 # Package.json Prefix Folder
 
-This VS Code extension folds dependency entries inside `package.json` when consecutive packages share the same prefix.
+This VS Code extension folds dependency entries inside `package.json` when consecutive packages share the same prefix, making long dependency lists easier to scan.
 
 Examples:
 
 - `@types/node`, `@types/react` -> grouped by `@types/`
 - `react-dom`, `react-pdf`, `react-router-dom` -> grouped by `react-`
+
+## Screenshots
+
+### Auto-fold matching dependency prefixes
+
+![Auto-fold matching dependency prefixes](images/screenshots/demo1.png)
+
+### Fold scoped packages such as `@types/*`
+
+![Fold scoped packages such as @types/*](images/screenshots/demo2.png)
+
+### Show hidden count inline for each folded group
+
+![Show hidden count inline for each folded group](images/screenshots/demo3.png)
 
 ## Features
 
@@ -13,7 +27,7 @@ Examples:
 - Adds custom folding ranges for prefix groups
 - Automatically folds matching groups when a `package.json` file is opened
 - Shows an inline badge with the hidden package count for each folded group
-- Shows the total folded package count in the status bar
+- Supports both scoped prefixes like `@types/` and unscoped prefixes like `react-`
 
 ## Commands
 

@@ -2,8 +2,10 @@
   "name": "package-json-prefix-folder",
   "displayName": "Package.json Prefix Folder",
   "description": "Fold package.json dependency entries by shared package name prefixes.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "polaris-tl",
+  "license": "MIT",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.97.0"
   },
@@ -25,6 +27,7 @@
   "main": "./dist/extension.js",
   "files": [
     "dist",
+    "images",
     "README.md",
     "CHANGELOG.md",
     "package.json"
@@ -106,7 +109,6 @@
     "esbuild": "^0.28.0",
     "typescript": "^5.7.3"
   },
-  "license": "MIT",
   "homepage": "https://github.com/Polaris-tl/vscode-plugin-package-folder.git",
   "repository": {
     "type": "git",
