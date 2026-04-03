@@ -9,6 +9,7 @@ const sharedConfig = {
   format: 'cjs',
   platform: 'node',
   target: 'node18',
+  mainFields: ['module', 'main'],
   external: ['vscode'],
   sourcemap: true,
   logLevel: 'info'
