@@ -1,0 +1,118 @@
+{
+  "name": "package-json-prefix-folder",
+  "displayName": "Package.json Prefix Folder",
+  "description": "Fold package.json dependency entries by shared package name prefixes.",
+  "version": "0.0.1",
+  "publisher": "polaris-tl",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "package.json",
+    "folding",
+    "dependencies",
+    "json"
+  ],
+  "activationEvents": [
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onCommand:packageJsonPrefixFolder.foldCurrent",
+    "onCommand:packageJsonPrefixFolder.unfoldCurrent"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "package.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "packageJsonPrefixFolder.foldCurrent",
+        "title": "Package.json Prefix Fold: Fold Current File"
+      },
+      {
+        "command": "packageJsonPrefixFolder.unfoldCurrent",
+        "title": "Package.json Prefix Fold: Unfold Current File"
+      }
+    ],
+    "configuration": {
+      "title": "Package.json Prefix Fold",
+      "properties": {
+        "packageJsonPrefixFolder.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable prefix-based folding for package.json files."
+        },
+        "packageJsonPrefixFolder.autoFoldOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically fold matching dependency groups the first time a package.json file is opened."
+        },
+        "packageJsonPrefixFolder.minimumGroupSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 2,
+          "description": "Minimum number of packages required before a prefix group can be folded."
+        },
+        "packageJsonPrefixFolder.unscopedPrefixSegments": {
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "description": "How many dash-separated segments should be treated as the prefix for unscoped packages. For example, 1 groups react-dom and react-router-dom under react-."
+        },
+        "packageJsonPrefixFolder.sections": {
+          "type": "array",
+          "default": [
+            "dependencies",
+            "devDependencies",
+            "peerDependencies",
+            "optionalDependencies",
+            "overrides",
+            "resolutions",
+            "pnpm.overrides"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Object paths inside package.json that should be scanned for foldable package groups."
+        },
+        "packageJsonPrefixFolder.showInlineBadge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show an inline folded-count badge on the first package in each folded prefix group."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ./",
+    "build": "pnpm run typecheck && node ./scripts/build.mjs",
+    "watch": "node ./scripts/build.mjs --watch",
+    "package:vsix": "vsce package --no-dependencies",
+    "publish:marketplace": "vsce publish --no-dependencies",
+    "vscode:prepublish": "pnpm run build"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.97.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Polaris-tl/vscode-plugin-package-folder.git",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Polaris-tl/vscode-plugin-package-folder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Polaris-tl/vscode-plugin-package-folder/issues"
+  }
+}
